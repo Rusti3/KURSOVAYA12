@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Рекомендации фильмов</title>
+  <link rel="stylesheet" href="/static/style.css?v=stars5">
+</head>
+<body>
+  <header><div class="wrap bar">
+    <nav><a href="#home">Главная</a><a href="#catalog">Каталог</a><a href="#rated">Мои оценки</a></nav>
+    <button class="outline account" id="account"><i data-icon="user"></i><span>Войти</span></button>
+  </div></header>
+  <main class="wrap">
+    <section class="hero" id="hero">
+      <div class="copy">
+        <h1>Оцените 20 фильмов или импортируйте свои оценки.</h1>
+        <p>Подберём кино на ваш вкус.</p>
+        <div class="actions">
+          <button class="red" id="start"><i data-icon="star"></i>Оценить фильмы</button>
+          <button class="outline" id="upload"><i data-icon="upload"></i>Импорт оценок</button>
+        </div>
+      </div>
+      <div class="fan" aria-hidden="true">
+        <img src="/art/20m/79132" alt=""><img src="/art/20m/356" alt=""><img src="/art/20m/296" alt="">
+      </div>
+    </section>
+    <section id="list">
+      <div class="heading"><h2 id="title">Популярные фильмы</h2>
+        <div id="arrows"><button aria-label="Назад" id="prev" class="circle"><i data-icon="left"></i></button><button aria-label="Вперёд" id="next" class="circle"><i data-icon="right"></i></button></div>
+        <button id="add" class="outline" aria-label="Добавить оценки" hidden><i data-icon="plus"></i>Добавить оценки</button>
+      </div>
+      <p id="subtitle" hidden></p>
+      <div id="filters" hidden>
+        <input type="search" id="search" placeholder="Поиск по названию" aria-label="Название фильма">
+        <select id="genre" aria-label="Жанр"><option value="">Все жанры</option></select>
+        <select id="period" aria-label="Годы выпуска">
+          <option value="">Все годы с 1990</option>
+          <option value="1990">1990–1999</option>
+          <option value="2000">2000–2009</option>
+          <option value="2010">2010–2015</option>
+        </select>
+      </div>
+      <div class="grid" id="grid"></div>
+      <button id="more" class="outline" hidden>Показать ещё</button>
+    </section>
+  </main>
+  <footer class="wrap"><span>Рекомендации на основе MovieLens 20M</span></footer>
+  <dialog id="modal"><button class="circle close" aria-label="Закрыть" onclick="modal.close()"><i data-icon="close"></i></button><div id="content"></div></dialog>
+  <div id="toast" role="status" hidden></div>
+  <script src="/static/main.js?v=stars5"></script>
+</body>
+</html>
